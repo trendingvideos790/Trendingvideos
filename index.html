@@ -2,108 +2,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>TrendingVideos – Hot & Trending Clips Just For You</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.png" type="image/png">
+<title>TrendingVideos | Official Premium Content</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <style>
-body{font-family: Arial,sans-serif;background:#0f0f0f;color:#fff;margin:0;padding:0;}
-.container{max-width:900px;margin:auto;padding:20px;}
-header{text-align:center;margin-bottom:20px;}
-header .logo{width:100px;}
-h1,h2,h3{color:#ff4d4d;}
-.card{background:#1c1c1c;padding:15px;margin-bottom:20px;border-radius:8px;}
-.btn{display:inline-block;background:#ff4d4d;color:#fff;padding:10px 15px;text-decoration:none;border-radius:5px;margin-top:10px;}
-footer{font-size:14px;color:#aaa;margin-top:40px;border-top:1px solid #333;padding-top:15px;text-align:center;}
-input{padding:5px;margin:5px 0;width:90%;}
-.ad-spot{background:#222;padding:10px;margin:15px 0;border-radius:5px;text-align:center;color:#fff;}
+    :root { --primary: #ff4d4d; --bg: #050505; --card: #121212; --text: #ffffff; --dim: #a0a0a0; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; overflow-x: hidden; }
+
+    /* --- AGE VERIFICATION MODAL --- */
+    #age-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.98); z-index: 9999; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; box-sizing: border-box; }
+    .modal-content { background: #111; padding: 40px; border-radius: 20px; border: 1px solid #333; max-width: 400px; }
+    .modal-content h2 { color: var(--primary); margin-bottom: 10px; }
+    .modal-btn { background: var(--primary); color: white; border: none; padding: 12px 30px; border-radius: 8px; font-weight: 800; cursor: pointer; margin: 10px; }
+    .exit-btn { background: #333; }
+
+    /* --- HEADER & NAVIGATION --- */
+    header { background: rgba(0,0,0,0.9); border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 1000; padding: 10px 0; backdrop-filter: blur(15px); }
+    .nav-box { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+    .logo { font-weight: 800; font-size: 24px; text-decoration: none; color: white; }
+    .logo span { color: var(--primary); }
+
+    /* SEARCH BAR */
+    .search-container { flex: 1; max-width: 400px; margin: 0 20px; position: relative; }
+    .search-container input { width: 100%; background: #1a1a1a; border: 1px solid #333; padding: 10px 35px; border-radius: 20px; color: white; outline: none; }
+    .search-container i { position: absolute; left: 12px; top: 12px; color: #666; }
+
+    /* POLICY BANNER */
+    .policy-banner { background: #ff4d4d; color: white; font-size: 11px; text-align: center; padding: 5px; font-weight: bold; text-transform: uppercase; }
+
+    /* VIDEO GRID */
+    .container { max-width: 1200px; margin: 30px auto; padding: 0 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+    
+    .card { background: var(--card); border-radius: 15px; overflow: hidden; border: 1px solid #1a1a1a; transition: 0.4s; position: relative; }
+    .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+    .thumb { width: 100%; aspect-ratio: 16/9; background: #000; overflow: hidden; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .info { padding: 15px; }
+    .info h3 { font-size: 15px; margin: 0 0 12px; font-weight: 700; height: 40px; overflow: hidden; }
+    .btn { display: block; background: var(--primary); color: white; text-align: center; padding: 10px; text-decoration: none; border-radius: 8px; font-weight: 700; }
+
+    /* ADMIN PANEL */
+    #admin-box { display: none; background: #1a1a1a; border: 2px solid var(--primary); padding: 20px; border-radius: 15px; margin-bottom: 30px; }
+    .inp { width: 100%; padding: 12px; margin-bottom: 10px; background: #000; border: 1px solid #333; color: white; border-radius: 8px; }
+
+    footer { text-align: center; padding: 40px 0; color: #444; font-size: 12px; border-top: 1px solid #111; margin-top: 50px; line-height: 1.8; }
+    .footer-links a { color: #666; text-decoration: none; margin: 0 10px; }
 </style>
 </head>
 <body>
-<div class="container">
+
+<div id="age-modal">
+    <div class="modal-content">
+        <h2>⚠️ AGE RESTRICTED</h2>
+        <p>You must be at least 18 years old to enter this website. Do you agree?</p>
+        <button class="modal-btn" onclick="acceptAge()">I AM 18+</button>
+        <button class="modal-btn exit-btn" onclick="window.location.href='https://google.com'">EXIT</button>
+    </div>
+</div>
+
+<div class="policy-banner">⚠️ Warning: Verified Adult Content Hub - View Responsibly</div>
 
 <header>
-<img src="logo.png" alt="TrendingVideos Logo" class="logo">
-<h1>TrendingVideos – Hot & Trending Clips Just For You</h1>
+    <div class="nav-box">
+        <a href="#" class="logo">TRENDING<span>VIDEOS</span></a>
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search trending links..." onkeyup="searchVideos()">
+        </div>
+        <div style="color:white; cursor:pointer;" onclick="location.reload()"><i class="fas fa-sync-alt"></i></div>
+    </div>
 </header>
 
-<p>We share trending and popular links from publicly available sources.
-All content is hosted on external websites.</p>
+<div class="container">
+    <div id="admin-box">
+        <h3>⚙️ Admin Panel</h3>
+        <input type="text" id="vT" class="inp" placeholder="Video Title">
+        <input type="text" id="vI" class="inp" placeholder="Image URL">
+        <input type="text" id="vL" class="inp" placeholder="Link URL">
+        <button onclick="addVideo()" style="width:100%; background:lime; border:none; padding:12px; font-weight:800; border-radius:8px; cursor:pointer;">Add Video & Get Code</button>
+        <textarea id="output" readonly style="width:100%; height:80px; margin-top:10px; background:#000; color:lime; font-size:10px;"></textarea>
+    </div>
 
-<hr>
-
-<!-- ===== Ad Spot 1 ===== -->
-<div class="ad-spot">
-<!-- Paste Ad Code Here (e.g. AdSense / affiliate banner) -->
-Ad Spot 1
+    <div id="videoGrid" class="grid"></div>
 </div>
 
-<h2>🔥 Trending Today</h2>
-<div id="video-cards"></div>
-
-<!-- ===== Ad Spot 2 ===== -->
-<div class="ad-spot">
-Ad Spot 2
-</div>
-
-<hr>
-
-<h2>⚙️ Admin Panel (Dashboard Simulation)</h2>
-<div id="admin-list"></div>
-<p>Edit titles / descriptions / links below. After editing, update JS manually for live changes.</p>
-
-<!-- ===== Ad Spot 3 ===== -->
-<div class="ad-spot">
-Ad Spot 3
-</div>
-
-<hr>
-
-<!-- ===== Ad Spot 4 ===== -->
-<div class="ad-spot">
-Ad Spot 4
-</div>
-
-<!-- ===== Ad Spot 5 ===== -->
-<div class="ad-spot">
-Ad Spot 5
-</div>
-
-<hr>
 <footer>
-<p>🔞 18+ Only. Visitors must be at least 18 years old.</p>
-<p>© 2026 TrendingVideos – All Rights Reserved</p>
+    <div class="footer-links">
+        <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">DMCA</a> | <a href="#">Contact</a>
+    </div>
+    <p>© 2026 TrendingVideos Hub. We do not host any files on our servers.<br>
+    All content is provided by non-affiliated third parties.</p>
 </footer>
 
 <script>
-// ===== Sample Video Data =====
-let videos = [
-  {title:"Live Stream – Trending Now", desc:"One of the hottest live streams online today.", link:"#"},
-  {title:"Viral Video – Hot Pick", desc:"Most searched and trending content across the web.", link:"#"},
-  {title:"Editor's Choice", desc:"Daily hottest links curated for you.", link:"#"},
-];
+    // --- PASTE DATA HERE (GitHub se yahan update karein) ---
+    let videos = [
+        { title: "Example Viral Video 1", image: "https://via.placeholder.com/600x340/111/fff?text=Thumbnail+1", url: "#" },
+        { title: "Example Viral Video 2", image: "https://via.placeholder.com/600x340/111/fff?text=Thumbnail+2", url: "#" }
+    ];
 
-// ===== Populate Homepage =====
-let container = document.getElementById('video-cards');
-videos.forEach(video=>{
-  let card = document.createElement('div');
-  card.className = 'card';
-  card.innerHTML = `<h3>${video.title}</h3><p>${video.desc}</p>
-  <a class="btn" href="${video.link}" target="_blank">Watch on Source</a>`;
-  container.appendChild(card);
-});
+    // Age Check Logic
+    if(localStorage.getItem('ageVerified') === 'true') {
+        document.getElementById('age-modal').style.display = 'none';
+    }
+    function acceptAge() {
+        localStorage.setItem('ageVerified', 'true');
+        document.getElementById('age-modal').style.display = 'none';
+    }
 
-// ===== Admin Panel Simulation =====
-let adminContainer = document.getElementById('admin-list');
-videos.forEach((video,index)=>{
-  let form = document.createElement('div');
-  form.innerHTML = `<h3>Video ${index+1}</h3>
-  <input type="text" placeholder="Title" value="${video.title}" id="title${index}"><br>
-  <input type="text" placeholder="Description" value="${video.desc}" id="desc${index}"><br>
-  <input type="text" placeholder="Link" value="${video.link}" id="link${index}"><br><br>`;
-  adminContainer.appendChild(form);
-});
+    function render(data) {
+        const grid = document.getElementById('videoGrid');
+        grid.innerHTML = data.map(v => `
+            <div class="card">
+                <div class="thumb"><img src="${v.image}" loading="lazy"></div>
+                <div class="info">
+                    <h3>${v.title}</h3>
+                    <a href="${v.url}" class="btn" target="_blank">CONTINUE TO VIDEO</a>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function searchVideos() {
+        let val = document.getElementById('searchInput').value.toLowerCase();
+        let filtered = videos.filter(v => v.title.toLowerCase().includes(val));
+        render(filtered);
+    }
+
+    if(window.location.hash === "#admin") document.getElementById('admin-box').style.display = 'block';
+
+    function addVideo() {
+        let t = document.getElementById('vT').value, i = document.getElementById('vI').value, l = document.getElementById('vL').value;
+        if(t && i && l) {
+            videos.unshift({ title: t, image: i, url: l });
+            document.getElementById('output').value = JSON.stringify(videos, null, 2);
+            render(videos);
+        }
+    }
+
+    render(videos);
 </script>
-
-</div>
 </body>
 </html>
