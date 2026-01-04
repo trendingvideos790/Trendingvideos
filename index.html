@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TrendingVideos – Hot & Trending Clips Just For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicon.png" type="image/png">
+<style>
+body{font-family: Arial,sans-serif;background:#0f0f0f;color:#fff;margin:0;padding:0;}
+.container{max-width:900px;margin:auto;padding:20px;}
+header{text-align:center;margin-bottom:20px;}
+header .logo{width:100px;}
+h1,h2,h3{color:#ff4d4d;}
+.card{background:#1c1c1c;padding:15px;margin-bottom:20px;border-radius:8px;}
+.btn{display:inline-block;background:#ff4d4d;color:#fff;padding:10px 15px;text-decoration:none;border-radius:5px;margin-top:10px;}
+footer{font-size:14px;color:#aaa;margin-top:40px;border-top:1px solid #333;padding-top:15px;text-align:center;}
+input{padding:5px;margin:5px 0;width:90%;}
+.ad-spot{background:#222;padding:10px;margin:15px 0;border-radius:5px;text-align:center;color:#fff;}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+<img src="logo.png" alt="TrendingVideos Logo" class="logo">
+<h1>TrendingVideos – Hot & Trending Clips Just For You</h1>
+</header>
+
+<p>We share trending and popular links from publicly available sources.
+All content is hosted on external websites.</p>
+
+<hr>
+
+<!-- ===== Ad Spot 1 ===== -->
+<div class="ad-spot">
+<!-- Paste Ad Code Here (e.g. AdSense / affiliate banner) -->
+Ad Spot 1
+</div>
+
+<h2>🔥 Trending Today</h2>
+<div id="video-cards"></div>
+
+<!-- ===== Ad Spot 2 ===== -->
+<div class="ad-spot">
+Ad Spot 2
+</div>
+
+<hr>
+
+<h2>⚙️ Admin Panel (Dashboard Simulation)</h2>
+<div id="admin-list"></div>
+<p>Edit titles / descriptions / links below. After editing, update JS manually for live changes.</p>
+
+<!-- ===== Ad Spot 3 ===== -->
+<div class="ad-spot">
+Ad Spot 3
+</div>
+
+<hr>
+
+<!-- ===== Ad Spot 4 ===== -->
+<div class="ad-spot">
+Ad Spot 4
+</div>
+
+<!-- ===== Ad Spot 5 ===== -->
+<div class="ad-spot">
+Ad Spot 5
+</div>
+
+<hr>
+<footer>
+<p>🔞 18+ Only. Visitors must be at least 18 years old.</p>
+<p>© 2026 TrendingVideos – All Rights Reserved</p>
+</footer>
+
+<script>
+// ===== Sample Video Data =====
+let videos = [
+  {title:"Live Stream – Trending Now", desc:"One of the hottest live streams online today.", link:"#"},
+  {title:"Viral Video – Hot Pick", desc:"Most searched and trending content across the web.", link:"#"},
+  {title:"Editor's Choice", desc:"Daily hottest links curated for you.", link:"#"},
+];
+
+// ===== Populate Homepage =====
+let container = document.getElementById('video-cards');
+videos.forEach(video=>{
+  let card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `<h3>${video.title}</h3><p>${video.desc}</p>
+  <a class="btn" href="${video.link}" target="_blank">Watch on Source</a>`;
+  container.appendChild(card);
+});
+
+// ===== Admin Panel Simulation =====
+let adminContainer = document.getElementById('admin-list');
+videos.forEach((video,index)=>{
+  let form = document.createElement('div');
+  form.innerHTML = `<h3>Video ${index+1}</h3>
+  <input type="text" placeholder="Title" value="${video.title}" id="title${index}"><br>
+  <input type="text" placeholder="Description" value="${video.desc}" id="desc${index}"><br>
+  <input type="text" placeholder="Link" value="${video.link}" id="link${index}"><br><br>`;
+  adminContainer.appendChild(form);
+});
+</script>
+
+</div>
+</body>
+</html>
